@@ -1,20 +1,21 @@
 type WorkoutType = "push" | "pull" | "core" | "power";
 
-// bug che gli esercizi statici sono contati come una ripetizione, magari contare a parte le isometrie
 //type per ogni esercizio
 export type ExerciseType = {
   id: string;
   name: string;
   workoutType: WorkoutType;
   series: number;
-  repetitions?: number;
-  seconds?: number;
+  modality: "isometric" | "dynamic";
+  repetitions?: string;
+  seconds?: string;
   completed: boolean;
 };
 
 //type per la lista di esercizi
 export type ExerciseListProps = {
   exerciseList: ExerciseType[];
+  addToList: (exercise: ExerciseType) => void;
   removeToList: (exercise: ExerciseType) => void;
   exerciseCompleted: (exercise: ExerciseType) => void;
 };
@@ -32,3 +33,6 @@ export type SummaryProps = {
   volume: number;
   completati: number;
 };
+
+//type per il form
+export type ExerciseFormType = Omit<ExerciseType, "id" | "completed">;

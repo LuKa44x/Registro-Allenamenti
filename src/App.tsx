@@ -3,18 +3,17 @@ import "./App.css";
 import type { ExerciseType } from "./types";
 import ExerciseList from "./components/ExerciseList";
 import Summary from "./components/Summary";
+import ExerciseForm from "./components/ExerciseForm";
 
-// gli id cosí vengono generati ad ogni render peró react li scarta, quindi non é un problema
-// ma potrei risolvere uscendo lo state dalla funzione App
-// o mettendo momentaneamente degli id statici, prossimo commit vedo la miglior soluzione
 function App() {
   const [exerciseList, setExerciseList] = useState<ExerciseType[]>([
     {
       id: crypto.randomUUID(),
-      name: "planche",
+      name: "planche push",
       workoutType: "push",
       series: 3,
-      repetitions: 3,
+      modality: "dynamic",
+      repetitions: "3",
       completed: false,
     },
     {
@@ -22,7 +21,8 @@ function App() {
       name: "front lever",
       workoutType: "pull",
       series: 3,
-      seconds: 5,
+      modality: "isometric",
+      seconds: "5",
       completed: false,
     },
     {
@@ -30,7 +30,8 @@ function App() {
       name: "plank",
       workoutType: "core",
       series: 3,
-      seconds: 20,
+      modality: "isometric",
+      seconds: "20",
       completed: false,
     },
     {
@@ -38,7 +39,8 @@ function App() {
       name: "pull up",
       workoutType: "power",
       series: 3,
-      repetitions: 5,
+      modality: "dynamic",
+      repetitions: "5",
       completed: false,
     },
   ]);
@@ -68,7 +70,15 @@ function App() {
 
   //calcola il volume per il summary
   function calculateVolume(total: number, exercise: ExerciseType) {
-    return total + exercise.series * (exercise.repetitions ?? 1);
+    return (
+      total +
+      exercise.series *
+        Number(
+          exercise.modality === "isometric"
+            ? (exercise.seconds ?? 1)
+            : (exercise.repetitions ?? 1),
+        )
+    );
   }
 
   //calcola il numero totale di esercizi completati
@@ -93,20 +103,7 @@ function App() {
         )}
         completati={calculateCompletedExercise()}
       ></Summary>
-      <button
-        onClick={() =>
-          addToList({
-            id: crypto.randomUUID(),
-            name: "push up",
-            workoutType: "push",
-            series: 3,
-            repetitions: 15,
-            completed: false,
-          })
-        }
-      >
-        Aggiungi Esempio
-      </button>
+      <ExerciseForm addToList={addToList}></ExerciseForm>
     </div>
   );
 }
