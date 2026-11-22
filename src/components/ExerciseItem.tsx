@@ -21,12 +21,14 @@ function ExerciseItem(props: ExerciseItemProps) {
             //cambia all onChange -> valore booleano
             checked={props.item.completed}
             //aggiorna la proprietá completed dell'esercizio
-            onChange={() => props.exerciseCompleted(props.item)}
+            onChange={() => props.toggleCompleted(props.item.id)}
           />
         </div>
       </div>
       {/* rimuove l'esercizio collegato con l'id */}
-      <button onClick={() => props.removeToList(props.item)}>Delete</button>
+      <button onClick={() => props.removeFromList(props.item.id)}>
+        Delete
+      </button>
     </div>
   );
 }

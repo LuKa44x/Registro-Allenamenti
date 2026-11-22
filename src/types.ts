@@ -16,15 +16,15 @@ export type ExerciseType = {
 export type ExerciseListProps = {
   exerciseList: ExerciseType[];
   addToList: (exercise: ExerciseType) => void;
-  removeToList: (exercise: ExerciseType) => void;
-  exerciseCompleted: (exercise: ExerciseType) => void;
+  removeFromList: (id: ExerciseType["id"]) => void;
+  toggleCompleted: (id: ExerciseType["id"]) => void;
 };
 
 //tipe per il gruppo ( esercizio + funzione di rimozione + funzione di completamento)
 export type ExerciseItemProps = {
   item: ExerciseType;
-  removeToList: (exercise: ExerciseType) => void;
-  exerciseCompleted: (exercise: ExerciseType) => void;
+  removeFromList: (id: ExerciseType["id"]) => void;
+  toggleCompleted: (id: ExerciseType["id"]) => void;
 };
 
 //type per il summary

@@ -22,7 +22,7 @@ function ExerciseForm({
   addToList,
 }: Omit<
   ExerciseListProps,
-  "removeToList" | "exerciseCompleted" | "exerciseList"
+  "removeFromList" | "toggleCompleted" | "exerciseList"
 >) {
   const [exercise, setExercise] = useState<ExerciseFormType>(baseStats);
   const [error, setError] = useState("");
@@ -159,7 +159,7 @@ function ExerciseForm({
 
       <button type="submit">Invia</button>
 
-      {error && <p>{error}</p>}
+      {error && <p role="alert">{error}</p>}
     </form>
   );
 }

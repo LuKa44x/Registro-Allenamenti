@@ -8,7 +8,7 @@ import ExerciseForm from "./components/ExerciseForm";
 function App() {
   const [exerciseList, setExerciseList] = useState<ExerciseType[]>([
     {
-      id: crypto.randomUUID(),
+      id: "1",
       name: "planche push",
       workoutType: "push",
       series: 3,
@@ -17,7 +17,7 @@ function App() {
       completed: false,
     },
     {
-      id: crypto.randomUUID(),
+      id: "2",
       name: "front lever",
       workoutType: "pull",
       series: 3,
@@ -26,7 +26,7 @@ function App() {
       completed: false,
     },
     {
-      id: crypto.randomUUID(),
+      id: "3",
       name: "plank",
       workoutType: "core",
       series: 3,
@@ -35,7 +35,7 @@ function App() {
       completed: false,
     },
     {
-      id: crypto.randomUUID(),
+      id: "4",
       name: "pull up",
       workoutType: "power",
       series: 3,
@@ -47,23 +47,21 @@ function App() {
 
   //aggiunge un esercizio
   function addToList(exercise: ExerciseType) {
-    setExerciseList([...exerciseList, exercise]);
+    setExerciseList((prev) => [...prev, exercise]);
   }
 
   //rimuove un esercizio
-  function removeToList(exercise: ExerciseType) {
-    setExerciseList(
-      exerciseList.filter((item: ExerciseType) => item.id !== exercise.id),
+  function removeFromList(id: ExerciseType["id"]) {
+    setExerciseList((prev) =>
+      prev.filter((item: ExerciseType) => item.id !== id),
     );
   }
 
   //aggiorna un esercizio come completato
-  function exerciseCompleted(exercise: ExerciseType) {
-    setExerciseList(
-      exerciseList.map((item: ExerciseType) =>
-        item.id === exercise.id
-          ? { ...item, completed: !item.completed }
-          : item,
+  function toggleCompleted(id: ExerciseType["id"]) {
+    setExerciseList((prev) =>
+      prev.map((item: ExerciseType) =>
+        item.id === id ? { ...item, completed: !item.completed } : item,
       ),
     );
   }
@@ -82,18 +80,16 @@ function App() {
   }
 
   //calcola il numero totale di esercizi completati
-  function calculateCompletedExercise() {
-    let total = 0;
-    exerciseList.filter((e) => e.completed && (total += 1));
-    return total;
-  }
+  const completedExercises = exerciseList.filter(
+    (exercise) => exercise.completed,
+  ).length;
 
   return (
     <div>
       <ExerciseList
         exerciseList={exerciseList}
-        removeToList={removeToList}
-        exerciseCompleted={exerciseCompleted}
+        removeFromList={removeFromList}
+        toggleCompleted={toggleCompleted}
       ></ExerciseList>
       <Summary
         totale={exerciseList.length}
@@ -101,7 +97,7 @@ function App() {
           (total, exercise) => calculateVolume(total, exercise),
           0,
         )}
-        completati={calculateCompletedExercise()}
+        completati={completedExercises}
       ></Summary>
       <ExerciseForm addToList={addToList}></ExerciseForm>
     </div>

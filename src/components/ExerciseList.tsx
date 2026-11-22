@@ -11,8 +11,8 @@ function ExerciseList(props: Omit<ExerciseListProps, "addToList">) {
           <ExerciseItem
             key={e.id}
             item={e}
-            removeToList={props.removeToList}
-            exerciseCompleted={props.exerciseCompleted}
+            removeFromList={props.removeFromList}
+            toggleCompleted={props.toggleCompleted}
           ></ExerciseItem>
         ))
       )}
