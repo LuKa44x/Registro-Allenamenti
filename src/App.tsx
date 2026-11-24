@@ -5,12 +5,14 @@ import Summary from "./components/Summary";
 import ExerciseForm from "./components/ExerciseForm";
 import type { ExerciseType, ExerciseFiltersType } from "./types";
 
+const baseFiltersStats: ExerciseFiltersType = {
+  query: "",
+  workoutType: "all",
+  status: "all",
+};
+
 function App() {
-  const [filters, setFilters] = useState<ExerciseFiltersType>({
-    query: "",
-    workoutType: "all",
-    status: "all",
-  });
+  const [filters, setFilters] = useState<ExerciseFiltersType>(baseFiltersStats);
 
   const [exerciseList, setExerciseList] = useState<ExerciseType[]>([
     {
@@ -103,19 +105,7 @@ function App() {
 
   return (
     <div>
-      <ExerciseList
-        exerciseList={visibleExercises}
-        removeFromList={removeFromList}
-        toggleCompleted={toggleCompleted}
-      ></ExerciseList>
-      <Summary
-        totale={exerciseList.length}
-        volume={exerciseList.reduce(
-          (total, exercise) => calculateVolume(total, exercise),
-          0,
-        )}
-        completati={completedExercises}
-      ></Summary>
+      <ExerciseForm addToList={addToList}></ExerciseForm>
       <label>
         Ricerca:
         <input
@@ -142,7 +132,32 @@ function App() {
         <option value="core">Core</option>
         <option value="power">Power</option>
       </select>
-      <ExerciseForm addToList={addToList}></ExerciseForm>
+      <Summary
+        totale={exerciseList.length}
+        volume={exerciseList.reduce(
+          (total, exercise) => calculateVolume(total, exercise),
+          0,
+        )}
+        completati={completedExercises}
+      ></Summary>
+      {exerciseList.length === 0 ? (
+        <p>Lista Vuota</p>
+      ) : visibleExercises.length === 0 ? (
+        <>
+          <p>Lista Filtrata Vuota</p>
+          <button type="button" onClick={() => setFilters(baseFiltersStats)}>
+            Azzera filtri
+          </button>
+        </>
+      ) : (
+        <div>
+          <ExerciseList
+            exerciseList={visibleExercises}
+            removeFromList={removeFromList}
+            toggleCompleted={toggleCompleted}
+          ></ExerciseList>
+        </div>
+      )}
     </div>
   );
 }
