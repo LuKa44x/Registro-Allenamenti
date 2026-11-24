@@ -1,12 +1,12 @@
 import { useState } from "react";
 import "./App.css";
-import type { ExerciseType } from "./types";
 import ExerciseList from "./components/ExerciseList";
 import Summary from "./components/Summary";
 import ExerciseForm from "./components/ExerciseForm";
+import type { ExerciseType, ExerciseFiltersType } from "./types";
 
 function App() {
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState<ExerciseFiltersType>({
     query: "",
     workoutType: "all",
     status: "all",
@@ -52,9 +52,14 @@ function App() {
   ]);
 
   const visibleExercises = exerciseList.filter((exercise) => {
-    return exercise.name
+    const matchesQuery = exercise.name
       .toLowerCase()
       .includes(filters.query.trim().toLowerCase());
+    const matchesGroup =
+      filters.workoutType === "all" ||
+      exercise.workoutType === filters.workoutType;
+
+    return matchesQuery && matchesGroup;
   });
 
   //aggiunge un esercizio
@@ -111,7 +116,7 @@ function App() {
         )}
         completati={completedExercises}
       ></Summary>
-      <label aria-label="Ricerca">
+      <label>
         Ricerca:
         <input
           value={filters.query}
@@ -120,6 +125,23 @@ function App() {
           }
         />
       </label>
+      <select
+        aria-label="filtra per gruppo"
+        value={filters.workoutType}
+        onChange={(event) =>
+          setFilters((prev) => ({
+            ...prev,
+            workoutType: event.target
+              .value as ExerciseFiltersType["workoutType"],
+          }))
+        }
+      >
+        <option value="all">Tutti</option>
+        <option value="push">Push</option>
+        <option value="pull">Pull</option>
+        <option value="core">Core</option>
+        <option value="power">Power</option>
+      </select>
       <ExerciseForm addToList={addToList}></ExerciseForm>
     </div>
   );
