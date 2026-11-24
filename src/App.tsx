@@ -6,6 +6,12 @@ import Summary from "./components/Summary";
 import ExerciseForm from "./components/ExerciseForm";
 
 function App() {
+  const [filters, setFilters] = useState({
+    query: "",
+    workoutType: "all",
+    status: "all",
+  });
+
   const [exerciseList, setExerciseList] = useState<ExerciseType[]>([
     {
       id: "1",
@@ -44,6 +50,12 @@ function App() {
       completed: false,
     },
   ]);
+
+  const visibleExercises = exerciseList.filter((exercise) => {
+    return exercise.name
+      .toLowerCase()
+      .includes(filters.query.trim().toLowerCase());
+  });
 
   //aggiunge un esercizio
   function addToList(exercise: ExerciseType) {
@@ -87,7 +99,7 @@ function App() {
   return (
     <div>
       <ExerciseList
-        exerciseList={exerciseList}
+        exerciseList={visibleExercises}
         removeFromList={removeFromList}
         toggleCompleted={toggleCompleted}
       ></ExerciseList>
@@ -99,6 +111,15 @@ function App() {
         )}
         completati={completedExercises}
       ></Summary>
+      <label aria-label="Ricerca">
+        Ricerca:
+        <input
+          value={filters.query}
+          onChange={(event) =>
+            setFilters((prev) => ({ ...prev, query: event.target.value }))
+          }
+        />
+      </label>
       <ExerciseForm addToList={addToList}></ExerciseForm>
     </div>
   );

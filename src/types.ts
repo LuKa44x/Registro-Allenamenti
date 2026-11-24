@@ -36,3 +36,9 @@ export type SummaryProps = {
 
 //type per il form
 export type ExerciseFormType = Omit<ExerciseType, "id" | "completed">;
+
+export type ExerciseFiltersType = {
+  query: string;
+  workoutType: "all" | WorkoutType;
+  status: "all" | "pending" | "completed";
+};
