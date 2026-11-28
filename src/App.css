@@ -1,21 +1,212 @@
-.container {
+html {
+  padding: 0;
+  margin: 0;
+}
+body {
+  background-color: #4a4a4a;
+  margin: 0;
+}
+#root {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: center;
+  background-color: #cbcbcb;
+  background: linear-gradient(180deg, #cbcbcb 0%, #cbcbcb 70%, #4a4a4a 100%);
+  box-shadow: 20px;
 }
 
-.exercise-card {
-  padding: 2rem;
-  margin: 1rem;
-  border: 1px solid grey;
-  border-radius: 25%;
+main {
+  max-width: 80vw;
   display: flex;
   justify-content: center;
   flex-direction: column;
 }
 
-.card-header,
-.card-main {
+main > h1 {
+  text-align: center;
+  font-size: 3rem;
+}
+
+.list-container {
   display: flex;
+  flex-wrap: wrap;
+  align-self: center;
+  margin-bottom: 5rem;
+}
+
+.exercise-block {
+  min-height: 30vh;
+}
+
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  padding: 2rem;
+  margin: 1rem;
+  border: 1px solid grey;
+  border-radius: 5%;
+  transition: all 0.5s ease-in;
+}
+
+.exercise-card:hover {
+  background-color: aliceblue;
+  transform: scale(1.1);
+  box-shadow: 0px 40px 25px -7px rgba(0, 0, 0, 0.1);
+}
+
+.delete-btn {
+  display: none;
+  justify-self: center;
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  background: none;
+  border: none;
+  border-bottom: solid gray 1px;
+  border-right: solid gray 1px;
+  border-bottom-right-radius: 25%;
+  transition: all 0.2s ease-in;
+}
+
+.delete-btn:hover {
+  transform: scaleX(1.05);
+}
+
+.exercise-block:hover .delete-btn {
+  display: block;
+  box-shadow: 2px 0px 3px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card-header > h3 {
+  margin: 0;
+  text-transform: capitalize;
+}
+.card-type > p {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.card-series {
+  font-weight: 700;
+}
+.card-completed {
+  font-size: 1.4rem;
+}
+
+.growing-search {
+  border-radius: 5px;
+}
+
+.growing-search div {
+  display: inline-block;
+  font-size: 12px;
+  border: 1px solid black;
+}
+
+.growing-search .input input {
+  margin-right: 0;
+  border: none;
+  font-size: 1.05rem;
+  transition: width 200ms;
+  padding-top: 5px;
+  padding-left: 5px;
+  padding-bottom: 5px;
+  width: 70px;
+
+  color: #000000;
+  border-bottom: 1px solid #eee;
+  background-color: rgb(255, 255, 255);
+}
+
+.growing-search .input input:focus,
+.growing-search .input input:not(:placeholder-shown) {
+  width: 150px;
+}
+
+.search-container,
+form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.25rem;
+  box-shadow: rgba(0, 0, 0, 0.02) 0 1px 3px 0;
+  box-sizing: border-box;
+  color: rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 16px;
+  font-weight: 600;
+  justify-content: center;
+  line-height: 1.25;
+  margin: 0;
+  min-height: 3rem;
+  padding: calc(0.875rem - 1px) calc(1.5rem - 1px);
+  position: relative;
+  text-decoration: none;
+  transition: all 250ms;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: baseline;
+  width: auto;
+  align-self: flex-end;
+}
+
+.btn:hover,
+.btn:focus {
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: rgba(0, 0, 0, 0.1) 0 4px 12px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  background-color: #f0f0f1;
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: rgba(0, 0, 0, 0.06) 0 2px 4px;
+  color: rgba(0, 0, 0, 0.65);
+  transform: translateY(0);
+}
+.custom-select select,
+.input {
+  appearance: none;
+  font-size: 1.15rem;
+  padding: 0.675em 6em 0.675em 1em;
+  background-color: #fff;
+  border: 1px solid #caced1;
+  border-radius: 0.25rem;
+  color: #000;
+  cursor: pointer;
+}
+
+.search-container .input,
+.search-container select {
+  margin-top: 1rem;
+}
+
+.search-container label,
+.secondary-text {
+  font-size: 1.2rem;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+.filter-btn {
+  align-self: flex-start;
+  margin: 1rem;
+  margin-bottom: 5rem;
+}
+
+form {
+  margin-top: 5rem;
+  margin-bottom: 5rem;
+  transform: scale(0.7);
+  flex-wrap: nowrap;
 }
