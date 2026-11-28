@@ -1,33 +1,49 @@
+import { WORKOUT_LABELS } from "../constants";
 import type { ExerciseItemProps } from "../types";
 
-function ExerciseItem(props: ExerciseItemProps) {
+function ExerciseItem({
+  item,
+  removeFromList,
+  toggleCompleted,
+}: ExerciseItemProps) {
+  // La modalità decide cosa mostrare: niente controlli sul "valore truthy"
+  const amount =
+    item.modality === "dynamic"
+      ? `${item.repetitions ?? 0} rip.`
+      : `${item.seconds ?? 0} s`;
+
   return (
-    <div style={{ textAlign: "center" }}>
+    <div className="exercise-block">
       <div className="exercise-card">
         <div className="card-header">
-          <p>{props.item.name}</p>
-          <p>{props.item.workoutType}</p>
+          <h3>{item.name}</h3>
         </div>
-        <div className="card-main">
-          <p>{props.item.series}</p>
-          {props.item.repetitions ? (
-            <p>{props.item.repetitions}</p>
-          ) : (
-            <p>{props.item.seconds}</p>
-          )}
-
-          <input
-            type="checkbox"
-            //cambia all onChange -> valore booleano
-            checked={props.item.completed}
-            //aggiorna la proprietá completed dell'esercizio
-            onChange={() => props.toggleCompleted(props.item.id)}
-          />
+        <div className="card-type">
+          <p>{WORKOUT_LABELS[item.workoutType]}</p>
+        </div>
+        <div className="card-series">
+          <p>
+            {item.series} serie × {amount}
+          </p>
+        </div>
+        <div className="card-completed">
+          <label>
+            Completato:
+            <input
+              type="checkbox"
+              aria-label={`${item.name} completato`}
+              checked={item.completed}
+              onChange={() => toggleCompleted(item.id)}
+            />
+          </label>
         </div>
       </div>
-      {/* rimuove l'esercizio collegato con l'id */}
-      <button onClick={() => props.removeFromList(props.item.id)}>
-        Delete
+      <button
+        className="delete-btn"
+        type="button"
+        onClick={() => removeFromList(item.id)}
+      >
+        Elimina
       </button>
     </div>
   );

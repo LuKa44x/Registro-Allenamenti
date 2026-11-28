@@ -1,44 +1,60 @@
-type WorkoutType = "push" | "pull" | "core" | "power";
+import type { Modality, SortKey, StatusFilter, WorkoutType } from "./constants";
 
-//type per ogni esercizio
+// Un esercizio salvato nella lista
 export type ExerciseType = {
   id: string;
   name: string;
   workoutType: WorkoutType;
   series: number;
-  modality: "isometric" | "dynamic";
+  modality: Modality;
   repetitions?: string;
   seconds?: string;
   completed: boolean;
 };
 
-//type per la lista di esercizi
+// La bozza del form: un esercizio senza i campi che assegna App
+export type ExerciseFormType = Omit<ExerciseType, "id" | "completed">;
+
+export type ExerciseFiltersType = {
+  query: string;
+  workoutType: "all" | WorkoutType;
+  status: StatusFilter;
+};
+
+export type SortState = {
+  key: SortKey;
+  direction: "asc" | "desc";
+};
+
+// Props: ogni componente ha il suo tipo, con solo quello che usa
 export type ExerciseListProps = {
   exerciseList: ExerciseType[];
-  addToList: (exercise: ExerciseType) => void;
   removeFromList: (id: ExerciseType["id"]) => void;
   toggleCompleted: (id: ExerciseType["id"]) => void;
 };
 
-//tipe per il gruppo ( esercizio + funzione di rimozione + funzione di completamento)
 export type ExerciseItemProps = {
   item: ExerciseType;
   removeFromList: (id: ExerciseType["id"]) => void;
   toggleCompleted: (id: ExerciseType["id"]) => void;
 };
 
-//type per il summary
-export type SummaryProps = {
-  totale: number;
-  volume: number;
-  completati: number;
+export type ExerciseFormProps = {
+  addToList: (exercise: ExerciseType) => void;
 };
 
-//type per il form
-export type ExerciseFormType = Omit<ExerciseType, "id" | "completed">;
+export type ExerciseToolbarProps = {
+  filters: ExerciseFiltersType;
+  sort: SortState;
+  // Partial: il componente comunica solo i campi che cambiano
+  onFiltersChange: (changes: Partial<ExerciseFiltersType>) => void;
+  onSortChange: (changes: Partial<SortState>) => void;
+};
 
-export type ExerciseFiltersType = {
-  query: string;
-  workoutType: "all" | WorkoutType;
-  status: "all" | "pending" | "completed";
+export type SummaryProps = {
+  total: number;
+  completed: number;
+  totalReps: number;
+  totalHoldSeconds: number;
+  countByGroup: Record<WorkoutType, number>;
 };

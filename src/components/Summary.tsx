@@ -1,12 +1,29 @@
+import { WORKOUT_LABELS, WORKOUT_TYPES } from "../constants";
 import type { SummaryProps } from "../types";
 
-function Summary(props: SummaryProps) {
+function Summary({
+  total,
+  completed,
+  totalReps,
+  totalHoldSeconds,
+  countByGroup,
+}: SummaryProps) {
   return (
-    <div>
-      <p>Totale esercizi: {props.totale}</p>
-      <p>Volume totale: {props.volume}</p>
-      <p>Completati: {props.completati}</p>
-    </div>
+    <section aria-label="Riepilogo">
+      <p className="secondary-text">Totale esercizi: {total}</p>
+      <p className="secondary-text">Completati: {completed}</p>
+      <p className="secondary-text">Ripetizioni totali: {totalReps}</p>
+      <p className="secondary-text">
+        Tempo di tenuta totale: {totalHoldSeconds} s
+      </p>
+      <ul>
+        {WORKOUT_TYPES.map((type) => (
+          <li className="secondary-text" key={type}>
+            {WORKOUT_LABELS[type]}: {countByGroup[type]}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
